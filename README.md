@@ -71,14 +71,23 @@ A clean, responsive personal portfolio website built with React, Vite, and Tailw
    npm run preview
    ```
 
-## Deployment (GitHub Pages)
+## Deployment
 
-This repository is configured with `base: '/portfolio/'` in `vite.config.js` and includes `.github/workflows/deploy.yml` for automated deployment.
+`vite.config.js` uses `base: './'`, so the production build works both on root domains (Render, Netlify, Vercel) and subpath hosts (GitHub Pages).
+
+### Render (Static Site)
+
+1. Create a new **Static Site** connected to `https://github.com/Dhruva2822/portfolio`.
+2. Set **Build Command** to `npm run build`.
+3. Set **Publish Directory** to `dist`.
+4. Deploy.
+
+### GitHub Pages
+
+This repository includes `.github/workflows/deploy.yml` for automated deployment.
 
 1. Push your code to the `main` branch on GitHub (`https://github.com/Dhruva2822/portfolio`).
 2. In your GitHub repository, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **GitHub Actions**.
 4. Every push to `main` will automatically build and deploy the site to:
    `https://dhruva2822.github.io/portfolio/`
-
-> **Note:** If you deploy to a custom domain or a `<username>.github.io` root repository instead, update `base` in `vite.config.js` to `'/'`.
